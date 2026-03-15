@@ -22,6 +22,7 @@ Projeto desenvolvido no contexto da trilha IA para DEVs — SCTEC / SENAI LAB365
 | Hibernate | 6.6.x | ORM |
 | H2 Database | 2.x | Banco de dados em memória |
 | SpringDoc OpenAPI | 2.8.4 | Documentação Swagger |
+| Leaflet.js | 1.9.4 | Mapa interativo |
 | HTML5 + CSS3 + JS | — | Frontend SPA-like |
 | Maven | 3.9+ | Build e gerenciamento de dependências |
 
@@ -75,6 +76,7 @@ src/main/resources/
             ├── list.js                    # Listagem com paginação e filtros
             ├── form.js                    # Formulário com validação visual
             ├── detail.js                  # Visualização detalhada
+            ├── map.js                     # Mapa interativo Leaflet
             └── notification.js            # Sistema de toasts
 ```
 
@@ -94,13 +96,24 @@ A classe **`EmpreendimentoService.java`** implementa toda a lógica de negócio 
 
 ## Validação de Municípios
 
-Foi implementada uma validação customizada com Bean Validation para garantir que apenas municípios válidos de Santa Catarina sejam aceitos no cadastro:
+Validação customizada com Bean Validation para garantir que apenas municípios válidos de Santa Catarina sejam aceitos:
 
-- **`municipios-sc.txt`** — Arquivo de referência contendo a lista oficial dos 295 municípios catarinenses.
-- **`MunicipioSantaCatarina.java`** — Anotação customizada de validação (`@MunicipioSantaCatarina`).
-- **`MunicipioSantaCatarinaValidator.java`** — Implementação do validador que carrega a lista de municípios do arquivo e verifica se o valor informado é válido (comparação case-insensitive com normalização de acentos).
+- **`municipios-sc.txt`** — Lista oficial dos 295 municípios catarinenses.
+- **`MunicipioSantaCatarina.java`** — Anotação customizada de validação.
+- **`MunicipioSantaCatarinaValidator.java`** — Validador com comparação case-insensitive e normalização de acentos.
 
-O **`DataSeeder.java`** popula o banco de dados automaticamente na inicialização da aplicação com 15 empreendimentos fictícios de municípios reais de Santa Catarina, utilizando `CommandLineRunner` com coordenadas geográficas reais.
+O **`DataSeeder.java`** popula o banco automaticamente com 15 empreendimentos fictícios de municípios reais de SC.
+
+---
+
+## Mapa Interativo
+
+O componente **`map.js`** implementa um mapa interativo utilizando a biblioteca **Leaflet.js** (via CDN), permitindo a visualização geográfica dos empreendimentos cadastrados no estado de Santa Catarina.
+
+- **Marcadores coloridos por segmento** — cada segmento econômico possui uma cor distinta para fácil identificação visual.
+- **Popups informativos** — ao clicar em um marcador, são exibidas informações resumidas do empreendimento (nome, responsável, município, segmento e status).
+- **Centralização automática** — o mapa é centralizado na região de Santa Catarina com zoom adequado.
+- **Integração com a API** — os dados dos empreendimentos são carregados dinamicamente da API REST.
 
 ---
 
@@ -140,7 +153,7 @@ GET /api/empreendimentos?termo=tech&municipio=Florianópolis&segmento=TECNOLOGIA
 
 ## Interface Web
 
-A interface web foi implementada como uma aplicação SPA-like (Single Page Application) servida diretamente pelo Spring Boot, sem necessidade de frameworks JavaScript externos.
+A interface web foi implementada como uma aplicação SPA-like servida diretamente pelo Spring Boot:
 
 - **`index.html`** — Página principal que serve como ponto de entrada da aplicação.
 - **`css/style.css`** — Design system completo com variáveis CSS, layout responsivo e identidade visual coerente.
@@ -150,7 +163,8 @@ A interface web foi implementada como uma aplicação SPA-like (Single Page Appl
 - **`js/components/list.js`** — Componente de listagem com paginação, busca textual e filtros.
 - **`js/components/form.js`** — Formulário de cadastro e edição com validação visual.
 - **`js/components/detail.js`** — Visualização detalhada de um empreendimento.
-- **`js/components/notification.js`** — Sistema de notificações toast para feedback visual de operações.
+- **`js/components/map.js`** — Mapa interativo com Leaflet.js.
+- **`js/components/notification.js`** — Sistema de notificações toast.
 
 ---
 
@@ -160,6 +174,7 @@ A interface web foi implementada como uma aplicação SPA-like (Single Page Appl
 - **Busca textual** por nome do empreendimento e responsável (parcial, case-insensitive)
 - **Filtros combinados** por município, segmento e status
 - **Paginação e ordenação** na listagem
+- **Mapa interativo** com Leaflet.js, marcadores coloridos por segmento e popups informativos
 - **Validação de municípios** contra lista oficial de SC
 - **Validação de duplicidade** (nome + responsável + município) com retorno 409
 - **Tratamento centralizado de exceções** com respostas JSON padronizadas
@@ -180,6 +195,7 @@ A interface web foi implementada como uma aplicação SPA-like (Single Page Appl
 | **SpringDoc 2.8.x** | Compatível com Spring Boot 3.x, Swagger UI automático |
 | **Bean Validation** | Validação declarativa nos DTOs, integrada com Spring MVC |
 | **SPA-like com JS puro** | Sem frameworks pesados; navegação por hash; servido pelo Spring |
+| **Leaflet.js via CDN** | Leve, sem dependências, excelente para mapas interativos |
 | **@RestControllerAdvice** | Tratamento centralizado e padronizado de todas as exceções |
 | **Verificação de duplicidade no Service** | Evita constraints no banco; controle preciso na lógica de negócio |
 | **CommandLineRunner para seed** | Dados programáticos com coordenadas reais de municípios de SC |
