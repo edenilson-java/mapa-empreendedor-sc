@@ -179,9 +179,11 @@ GET /api/empreendimentos?termo=tech&municipio=Florianópolis&segmento=TECNOLOGIA
 
 ## Vídeo pitch
 
-Link do vídeo de apresentação:
+## Vídeo pitch
 
-Vídeo pitch em preparação. O link público será adicionado antes da submissão final.
+Vídeo de apresentação da solução desenvolvida para o desafio prático de software do SCTEC:
+
+[Assistir ao pitch no YouTube](https://youtu.be/NUBY6YLOPP0)
 
 ---
 
