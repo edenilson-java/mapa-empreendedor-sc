@@ -37,9 +37,11 @@ src/main/java/sc/senai/mapaempreendedor/
 │   └── repository/
 │       └── EmpreendimentoRepository.java  # Repository com queries customizadas
 ├── service/
+│   ├── EmpreendimentoService.java         # Lógica de negócio
 │   └── dto/
 │       ├── EmpreendimentoRequestDTO.java  # DTO de entrada com validações
-│       └── EmpreendimentoResponseDTO.java # DTO de saída
+│       ├── EmpreendimentoResponseDTO.java # DTO de saída
+│       └── EstatisticasDTO.java           # DTO de estatísticas
 └── exception/
     ├── GlobalExceptionHandler.java        # Handler centralizado de exceções
     ├── ResourceNotFoundException.java     # Exceção 404
@@ -47,17 +49,17 @@ src/main/java/sc/senai/mapaempreendedor/
     └── ErrorResponse.java                # Modelo padronizado de erro
 ```
 
-Os DTOs (Data Transfer Objects) foram criados para separar a representação de entrada e saída:
+---
 
-- **`EmpreendimentoRequestDTO.java`** — DTO de entrada com validações via Bean Validation.
-- **`EmpreendimentoResponseDTO.java`** — DTO de saída para respostas da API.
+## Camada de Serviço
 
-O tratamento de exceções foi centralizado com as seguintes classes:
+A classe **`EmpreendimentoService.java`** implementa toda a lógica de negócio da aplicação, incluindo:
 
-- **`GlobalExceptionHandler.java`** — Handler centralizado de exceções com `@RestControllerAdvice`.
-- **`ResourceNotFoundException.java`** — Exceção para recursos não encontrados (HTTP 404).
-- **`DuplicateResourceException.java`** — Exceção para recursos duplicados (HTTP 409).
-- **`ErrorResponse.java`** — Modelo padronizado de resposta de erro.
+- **CRUD completo** — criação, leitura, atualização e exclusão de empreendimentos.
+- **Busca com filtros combinados** — pesquisa textual por nome do empreendimento e responsável, filtros por município, segmento e status.
+- **Paginação e ordenação** — suporte a consultas paginadas via Spring Data.
+- **Validação de duplicidade** — verificação de unicidade por nome + responsável + município antes de cadastrar ou atualizar, retornando exceção `DuplicateResourceException` (HTTP 409) quando aplicável.
+- **Estatísticas** — o **`EstatisticasDTO.java`** encapsula dados agregados como total de empreendimentos, distribuição por segmento e contagem por município.
 
 ---
 
