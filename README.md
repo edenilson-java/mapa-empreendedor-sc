@@ -10,6 +10,29 @@ Projeto desenvolvido no contexto da trilha IA para DEVs — SCTEC / SENAI LAB365
 
 ---
 
+## Estrutura do Projeto
+
+```
+src/main/java/sc/senai/mapaempreendedor/
+├── MapaEmpreendedorApplication.java       # Classe principal Spring Boot
+└── domain/
+    ├── model/
+    │   ├── Empreendimento.java            # Entidade JPA principal
+    │   ├── Segmento.java                  # Enum de segmentos econômicos
+    │   └── Status.java                    # Enum de status (ATIVO/INATIVO)
+    └── repository/
+        └── EmpreendimentoRepository.java  # Repository com queries customizadas
+```
+
+A camada de domínio foi implementada com os seguintes componentes:
+
+- **`Empreendimento.java`** — Entidade JPA principal que representa um empreendimento catarinense, contendo campos como nome, responsável, município, segmento, contato, status, latitude e longitude.
+- **`Segmento.java`** — Enum que define os segmentos econômicos disponíveis (TECNOLOGIA, ALIMENTACAO, SERVICOS, entre outros).
+- **`Status.java`** — Enum que define os estados possíveis de um empreendimento (ATIVO, INATIVO).
+- **`EmpreendimentoRepository.java`** — Interface Spring Data JPA que fornece operações de persistência e consultas customizadas para a entidade Empreendimento.
+
+---
+
 ## Autor
 
 **Edenilson Alves Gonçalves**
