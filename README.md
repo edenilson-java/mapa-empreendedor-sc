@@ -77,6 +77,7 @@ src/main/resources/
             ├── form.js                    # Formulário com validação visual
             ├── detail.js                  # Visualização detalhada
             ├── map.js                     # Mapa interativo Leaflet
+            ├── dashboard.js               # Dashboard com estatísticas
             └── notification.js            # Sistema de toasts
 ```
 
@@ -111,9 +112,21 @@ O **`DataSeeder.java`** popula o banco automaticamente com 15 empreendimentos fi
 O componente **`map.js`** implementa um mapa interativo utilizando a biblioteca **Leaflet.js** (via CDN), permitindo a visualização geográfica dos empreendimentos cadastrados no estado de Santa Catarina.
 
 - **Marcadores coloridos por segmento** — cada segmento econômico possui uma cor distinta para fácil identificação visual.
-- **Popups informativos** — ao clicar em um marcador, são exibidas informações resumidas do empreendimento (nome, responsável, município, segmento e status).
+- **Popups informativos** — ao clicar em um marcador, são exibidas informações resumidas do empreendimento.
 - **Centralização automática** — o mapa é centralizado na região de Santa Catarina com zoom adequado.
 - **Integração com a API** — os dados dos empreendimentos são carregados dinamicamente da API REST.
+
+---
+
+## Dashboard
+
+O componente **`dashboard.js`** implementa um painel de estatísticas que consome o endpoint `/api/empreendimentos/estatisticas` e apresenta dados agregados de forma visual:
+
+- **Cards de totais** — exibe o total de empreendimentos cadastrados, quantidade de ativos e inativos.
+- **Distribuição por segmento** — apresenta a contagem de empreendimentos por segmento econômico.
+- **Top 10 municípios** — lista os municípios com maior número de empreendimentos cadastrados.
+
+O dashboard é alimentado pelo **`EstatisticasDTO`** que agrega os dados no backend, garantindo performance e consistência.
 
 ---
 
@@ -164,6 +177,7 @@ A interface web foi implementada como uma aplicação SPA-like servida diretamen
 - **`js/components/form.js`** — Formulário de cadastro e edição com validação visual.
 - **`js/components/detail.js`** — Visualização detalhada de um empreendimento.
 - **`js/components/map.js`** — Mapa interativo com Leaflet.js.
+- **`js/components/dashboard.js`** — Dashboard com estatísticas.
 - **`js/components/notification.js`** — Sistema de notificações toast.
 
 ---
@@ -175,6 +189,7 @@ A interface web foi implementada como uma aplicação SPA-like servida diretamen
 - **Filtros combinados** por município, segmento e status
 - **Paginação e ordenação** na listagem
 - **Mapa interativo** com Leaflet.js, marcadores coloridos por segmento e popups informativos
+- **Dashboard** com cards de totais, distribuição por segmento e top 10 municípios
 - **Validação de municípios** contra lista oficial de SC
 - **Validação de duplicidade** (nome + responsável + município) com retorno 409
 - **Tratamento centralizado de exceções** com respostas JSON padronizadas
