@@ -32,7 +32,10 @@ const ListComponent = {
                         <label>Segmento</label>
                         <select class="form-control" id="filterSegmento">
                             <option value="">Todos</option>
-                            ${Utils.SEGMENTOS.map(s => `<option value="${s}" ${this.currentFilters.segmento === s ? 'selected' : ''}>${Utils.segmentoLabel(s)}</option>`).join('')}
+                            ${[...Utils.SEGMENTOS]
+            .sort((a, b) => Utils.segmentoLabel(a).localeCompare(Utils.segmentoLabel(b), 'pt-BR'))
+            .map(s => `<option value="${s}" ${this.currentFilters.segmento === s ? 'selected' : ''}>${Utils.segmentoLabel(s)}</option>`)
+            .join('')}
                         </select>
                     </div>
                     <div class="filter-group">
@@ -69,7 +72,8 @@ const ListComponent = {
     async _populateMunicipios() {
         try {
             const data = await API.listar({ size: 1000 });
-            const municipios = [...new Set(data.content.map(e => e.municipio))].sort();
+            const municipios = [...new Set(data.content.map(e => e.municipio))]
+                .sort((a, b) => a.localeCompare(b, 'pt-BR'));
             const select = document.getElementById('filterMunicipio');
             if (select) {
                 municipios.forEach(m => {

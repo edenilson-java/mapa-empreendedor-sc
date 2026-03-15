@@ -51,7 +51,10 @@ const FormComponent = {
                             <input type="text" class="form-control" id="municipio" maxlength="100" list="municipiosList"
                                    value="${Utils.escapeHtml(data.municipio || '')}" required>
                             <datalist id="municipiosList">
-                                ${Utils.MUNICIPIOS_SC.map(m => `<option value="${m}">`).join('')}
+                                ${[...Utils.MUNICIPIOS_SC]
+            .sort((a, b) => a.localeCompare(b, 'pt-BR'))
+            .map(m => `<option value="${m}">`)
+            .join('')}
                             </datalist>
                             <div class="form-error">Município é obrigatório</div>
                         </div>
@@ -59,7 +62,10 @@ const FormComponent = {
                             <label class="form-label">Segmento <span class="required">*</span></label>
                             <select class="form-control" id="segmento" required>
                                 <option value="">Selecione...</option>
-                                ${Utils.SEGMENTOS.map(s => `<option value="${s}" ${data.segmento === s ? 'selected' : ''}>${Utils.segmentoLabel(s)}</option>`).join('')}
+                                ${[...Utils.SEGMENTOS]
+            .sort((a, b) => Utils.segmentoLabel(a).localeCompare(Utils.segmentoLabel(b), 'pt-BR'))
+            .map(s => `<option value="${s}" ${data.segmento === s ? 'selected' : ''}>${Utils.segmentoLabel(s)}</option>`)
+            .join('')}
                             </select>
                             <div class="form-error">Segmento é obrigatório</div>
                         </div>
