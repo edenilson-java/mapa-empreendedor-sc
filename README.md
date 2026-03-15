@@ -44,30 +44,38 @@ src/main/java/sc/senai/mapaempreendedor/
 │       └── EmpreendimentoRepository.java  # Repository com queries customizadas
 ├── service/
 │   ├── EmpreendimentoService.java         # Lógica de negócio
-│   └── dto/
-│       ├── EmpreendimentoRequestDTO.java  # DTO de entrada com validações
-│       ├── EmpreendimentoResponseDTO.java # DTO de saída
-│       └── EstatisticasDTO.java           # DTO de estatísticas
+│   ├── dto/
+│   │   ├── EmpreendimentoRequestDTO.java  # DTO de entrada com validações
+│   │   ├── EmpreendimentoResponseDTO.java # DTO de saída
+│   │   └── EstatisticasDTO.java           # DTO de estatísticas
+│   └── validation/
+│       ├── MunicipioSantaCatarina.java    # Anotação customizada de validação
+│       └── MunicipioSantaCatarinaValidator.java # Validador de municípios de SC
 ├── controller/
 │   └── EmpreendimentoController.java      # REST Controller com Swagger
-└── exception/
-    ├── GlobalExceptionHandler.java        # Handler centralizado de exceções
-    ├── ResourceNotFoundException.java     # Exceção 404
-    ├── DuplicateResourceException.java    # Exceção 409
-    └── ErrorResponse.java                # Modelo padronizado de erro
+├── exception/
+│   ├── GlobalExceptionHandler.java        # Handler centralizado de exceções
+│   ├── ResourceNotFoundException.java     # Exceção 404
+│   ├── DuplicateResourceException.java    # Exceção 409
+│   └── ErrorResponse.java                # Modelo padronizado de erro
+└── seed/
+    └── DataSeeder.java                    # Seed com 15 empreendimentos de SC
 
-src/main/resources/static/
-├── index.html                             # Página principal SPA-like
-├── css/style.css                          # Design system completo
-└── js/
-    ├── app.js                             # Roteamento e inicialização
-    ├── api.js                             # Cliente HTTP para a API
-    ├── utils.js                           # Utilitários (formatação, validação)
-    └── components/
-        ├── list.js                        # Listagem com paginação e filtros
-        ├── form.js                        # Formulário com validação visual
-        ├── detail.js                      # Visualização detalhada
-        └── notification.js                # Sistema de toasts
+src/main/resources/
+├── application.properties
+├── municipios-sc.txt                      # Lista oficial dos 295 municípios de SC
+└── static/
+    ├── index.html                         # Página principal SPA-like
+    ├── css/style.css                      # Design system completo
+    └── js/
+        ├── app.js                         # Roteamento e inicialização
+        ├── api.js                         # Cliente HTTP para a API
+        ├── utils.js                       # Utilitários (formatação, validação)
+        └── components/
+            ├── list.js                    # Listagem com paginação e filtros
+            ├── form.js                    # Formulário com validação visual
+            ├── detail.js                  # Visualização detalhada
+            └── notification.js            # Sistema de toasts
 ```
 
 ---
@@ -81,6 +89,18 @@ A classe **`EmpreendimentoService.java`** implementa toda a lógica de negócio 
 - **Paginação e ordenação** — suporte a consultas paginadas via Spring Data.
 - **Validação de duplicidade** — verificação de unicidade por nome + responsável + município antes de cadastrar ou atualizar.
 - **Estatísticas** — dados agregados via `EstatisticasDTO`.
+
+---
+
+## Validação de Municípios
+
+Foi implementada uma validação customizada com Bean Validation para garantir que apenas municípios válidos de Santa Catarina sejam aceitos no cadastro:
+
+- **`municipios-sc.txt`** — Arquivo de referência contendo a lista oficial dos 295 municípios catarinenses.
+- **`MunicipioSantaCatarina.java`** — Anotação customizada de validação (`@MunicipioSantaCatarina`).
+- **`MunicipioSantaCatarinaValidator.java`** — Implementação do validador que carrega a lista de municípios do arquivo e verifica se o valor informado é válido (comparação case-insensitive com normalização de acentos).
+
+O **`DataSeeder.java`** popula o banco de dados automaticamente na inicialização da aplicação com 15 empreendimentos fictícios de municípios reais de Santa Catarina, utilizando `CommandLineRunner` com coordenadas geográficas reais.
 
 ---
 
@@ -140,12 +160,30 @@ A interface web foi implementada como uma aplicação SPA-like (Single Page Appl
 - **Busca textual** por nome do empreendimento e responsável (parcial, case-insensitive)
 - **Filtros combinados** por município, segmento e status
 - **Paginação e ordenação** na listagem
+- **Validação de municípios** contra lista oficial de SC
 - **Validação de duplicidade** (nome + responsável + município) com retorno 409
 - **Tratamento centralizado de exceções** com respostas JSON padronizadas
 - **Exportação CSV** da listagem de empreendimentos
 - **Swagger UI** com documentação completa da API
+- **Seed automático** com 15 empreendimentos fictícios de SC
 - **Interface responsiva** com identidade visual coerente com a proposta do projeto
 - **Notificações toast** para feedback visual de operações
+
+---
+
+## Decisões Técnicas
+
+| Decisão | Justificativa |
+|---|---|
+| **H2 em memória** | Zero configuração — basta `mvn spring-boot:run` para avaliar |
+| **Spring Data JPA** | Queries JPQL customizadas para filtros combinados eficientes |
+| **SpringDoc 2.8.x** | Compatível com Spring Boot 3.x, Swagger UI automático |
+| **Bean Validation** | Validação declarativa nos DTOs, integrada com Spring MVC |
+| **SPA-like com JS puro** | Sem frameworks pesados; navegação por hash; servido pelo Spring |
+| **@RestControllerAdvice** | Tratamento centralizado e padronizado de todas as exceções |
+| **Verificação de duplicidade no Service** | Evita constraints no banco; controle preciso na lógica de negócio |
+| **CommandLineRunner para seed** | Dados programáticos com coordenadas reais de municípios de SC |
+| **CSS puro com variáveis** | Controle total do design system, sem dependências externas |
 
 ---
 
