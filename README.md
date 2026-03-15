@@ -10,26 +10,54 @@ Projeto desenvolvido no contexto da trilha IA para DEVs — SCTEC / SENAI LAB365
 
 ---
 
+## Tecnologias Utilizadas
+
+| Tecnologia | Versão | Finalidade |
+|---|---|---|
+| Java | 21 | Linguagem principal |
+| Spring Boot | 3.4.3 | Framework backend |
+| Spring Data JPA | 3.4.3 | Persistência de dados |
+| Spring Validation | 3.4.3 | Validação de entrada |
+| Hibernate | 6.6.x | ORM |
+| H2 Database | 2.x | Banco de dados em memória |
+| Maven | 3.9+ | Build e gerenciamento de dependências |
+
+---
+
 ## Estrutura do Projeto
 
 ```
 src/main/java/sc/senai/mapaempreendedor/
 ├── MapaEmpreendedorApplication.java       # Classe principal Spring Boot
-└── domain/
-    ├── model/
-    │   ├── Empreendimento.java            # Entidade JPA principal
-    │   ├── Segmento.java                  # Enum de segmentos econômicos
-    │   └── Status.java                    # Enum de status (ATIVO/INATIVO)
-    └── repository/
-        └── EmpreendimentoRepository.java  # Repository com queries customizadas
+├── domain/
+│   ├── model/
+│   │   ├── Empreendimento.java            # Entidade JPA principal
+│   │   ├── Segmento.java                  # Enum de segmentos econômicos
+│   │   └── Status.java                    # Enum de status (ATIVO/INATIVO)
+│   └── repository/
+│       └── EmpreendimentoRepository.java  # Repository com queries customizadas
+├── service/
+│   └── dto/
+│       ├── EmpreendimentoRequestDTO.java  # DTO de entrada com validações
+│       └── EmpreendimentoResponseDTO.java # DTO de saída
+└── exception/
+    ├── GlobalExceptionHandler.java        # Handler centralizado de exceções
+    ├── ResourceNotFoundException.java     # Exceção 404
+    ├── DuplicateResourceException.java    # Exceção 409
+    └── ErrorResponse.java                # Modelo padronizado de erro
 ```
 
-A camada de domínio foi implementada com os seguintes componentes:
+Os DTOs (Data Transfer Objects) foram criados para separar a representação de entrada e saída:
 
-- **`Empreendimento.java`** — Entidade JPA principal que representa um empreendimento catarinense, contendo campos como nome, responsável, município, segmento, contato, status, latitude e longitude.
-- **`Segmento.java`** — Enum que define os segmentos econômicos disponíveis (TECNOLOGIA, ALIMENTACAO, SERVICOS, entre outros).
-- **`Status.java`** — Enum que define os estados possíveis de um empreendimento (ATIVO, INATIVO).
-- **`EmpreendimentoRepository.java`** — Interface Spring Data JPA que fornece operações de persistência e consultas customizadas para a entidade Empreendimento.
+- **`EmpreendimentoRequestDTO.java`** — DTO de entrada com validações via Bean Validation.
+- **`EmpreendimentoResponseDTO.java`** — DTO de saída para respostas da API.
+
+O tratamento de exceções foi centralizado com as seguintes classes:
+
+- **`GlobalExceptionHandler.java`** — Handler centralizado de exceções com `@RestControllerAdvice`.
+- **`ResourceNotFoundException.java`** — Exceção para recursos não encontrados (HTTP 404).
+- **`DuplicateResourceException.java`** — Exceção para recursos duplicados (HTTP 409).
+- **`ErrorResponse.java`** — Modelo padronizado de resposta de erro.
 
 ---
 
